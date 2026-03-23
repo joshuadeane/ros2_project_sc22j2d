@@ -20,18 +20,21 @@ class colourIdentifier(Node):
         
         # Remember to initialise a CvBridge() and set up a subscriber to the image topic you wish to use
         # We covered which topic to subscribe to should you wish to receive image data
-
+        self.bridge = CvBridge()
+        self.subscription = self.create_subscription(Image, '/camera/image_raw', self.callback, 10)
         self.subscription  # prevent unused variable warning
         
     def callback(self, data):
-        return
-        # Convert the received image into a opencv image
-        # But remember that you should always wrap a call to this conversion method in an exception handler
-        # Show the resultant images you have created.
+        try:
+            img = self.bridge.imgmsg_to_cv2(data, 'bgr8')
+            cv2.namedWindow('camera_Feed',cv2.WINDOW_NORMAL)
+            cv2.imshow('camera_Feed', img)
+            cv2.resizeWindow('camera_Feed', 320, 240) 
+            cv2.waitKey(3)
+        except CvBridgeError as e:
+            print(e)
+            return
         
-
-# Create a node of your class in the main and ensure it stays up and running
-# handling exceptions and such
 def main():
 
     def signal_handler(sig, frame):
