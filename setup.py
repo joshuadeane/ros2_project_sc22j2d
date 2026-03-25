@@ -20,10 +20,7 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
-            'first_step = ros2_project_sc22j2d.first_step:main',
-            'second_step = ros2_project_sc22j2d.second_step:main',
-            'third_step = ros2_project_sc22j2d.third_step:main',
-            'fourth_step = ros2_project_sc22j2d.fourth_step:main',
+            'robot_run = ros2_project_sc22j2d.robot_run:main',
         ],
     },
 )
